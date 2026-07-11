@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+
+<title>Kalaa Srushti Academy - TuneMate</title>
+<link href="https://fonts.googleapis.com/css2?family=Trebuchet MS:wght@400;500;600;700;800&family=Trebuchet MS:wght@600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-app: #f4f7f9;
+  --bg-card: rgba(230, 230, 190, 0.5);*/
+  --text-main: #1a1e23;
+  --text-muted: #6b7280;
+  --green-main: #7dd3b3;
+  --green-light: #e6f6f0;
+  --green-dark: #115e41;
+  --blue-main: #5d83b9;
+  --blue-light: #e8ecf4;
+  --gold-main: #d4af37;
+  --border-light: #e5e7eb;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; touch-action: manipulation; }
+html, body {
+  height: 100%;
+  overflow: auto;
+}
+/*background-color: var(--bg-app);*/
+body {
+  font-family: 'Trebuchet MS', sans-serif;
+  color: var(--text-main); width: 100%;
+  min-height: 100vh; height: 100%; align-items: center; justify-content: space-evenly;
+
+  	background-image: url("bg.png");
+
+  	backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+
+    background-size: cover;             /* Scales the image to cover the entire screen */
+    background-position: center center; /* Centers the musical instruments on the page */
+    background-repeat: no-repeat;       /* Prevents the image from tiling grid-style */
+    background-attachment: fixed;       /* Keeps the background stationary while scrolling */
+}
+
+.app-header {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 10px 10px; background: transparent; flex-shrink: 0; width: 100%;
+}
+
+.header-left {
+  position: absolute;
+  left: 20px;
+  top: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.logo { width: 100px; height: auto; mix-blend-mode: multiply; }
+
+.academy-name {
+  font-size: clamp(20px, 4.5vw, 40px);
+  font-weight: 600;
+  color: #0055ff;
+  letter-spacing: 0.5px;
+  line-height: 1.2;
+  width: 100%;
+  display: flex;
+}
+.app-title { font-family: 'Trebuchet MS', sans-serif; font-size: 24px; font-weight: 600; color: #111; letter-spacing: -0.5px; }
+
+.main-content {
+  display: flex; animation: fadeIn 0.3s ease; width: 100%; padding: 10px 50px 10px 50px; align-items: center; justify-content: center;
+}
+
+.p1-cards {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  min-height: 0;
+  justify-content: center;
+}
+@media(max-width: 759px) {
+  .p1-cards { flex-direction: column; width: 92%; overflow-y: auto; padding-bottom: 16px; }
+}
+/* background: var(--bg-card); */
+.p1-card {
+  flex: 1;
+  background: var(--bg-card);;
+  border-radius: 24px;
+  padding: 24px;
+  box-shadow: 0 10px 30px rgba(100,0,0,0.03);
+  border: 1px solid #f0d3ad;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  position: relative;
+}
+.card-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #5e3602;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  margin-bottom: 16px;
+}
+.card-icon { color: #5e3602; font-size: 18px; }
+
+
+.s-pitch-btn {
+  background: transparent;
+  border: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  margin-bottom: 20px;
+}
+.s-pitch-num { font-size: 32px; font-weight: 500; color: #5e3602; letter-spacing: -2px; line-height: 1; }
+.s-pitch-lbl { font-size: 13px; color: #5e3602; font-weight: 600; margin-top: 4px; text-transform: uppercase; letter-spacing: 1px; }
+.s-vol-row { display: flex; align-items: center; gap: 12px; width: 100%; margin-bottom: 24px; max-width: 260px; }
+.s-vol-row span { color: #5e3602; font-size: 18px; }
+.vol-slider { flex: 1; -webkit-appearance: none; height: 6px; background: #5e3602; border-radius: 3px; outline: none; }
+.vol-slider::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; border-radius: 50%; background: #5e3602;; box-shadow: 0 0 0 4px rgba(125,211,179,0.2); cursor: pointer; }
+.play-btn-huge { width: 80px; height: 80px; border-radius: 50%; border: none; color: #fff; font-size: 32px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: 0.2s; margin-bottom: 24px; flex-shrink: 0; }
+.play-green { background: var(--green-main); box-shadow: 0 8px 24px rgba(125,211,179,0.4); }
+.play-blue { background: var(--blue-main); box-shadow: 0 8px 24px rgba(93,131,185,0.4); }
+
+/* SA PA MA - replaces s-favs */
+.s-favs { width: 100%; display: flex; justify-content: space-between; gap: 6px; }
+.s-fav-btn { flex: 1; padding: 10px 0; border-radius: 12px; border: 1px solid #f1f5f9; background: #f8fafc; color: #64748b; font-size: 14px; font-weight: 600; cursor: pointer; transition: 0.2s; font-family: inherit; }
+.s-fav-btn.active { background: var(--green-light); color: var(--green-dark); border-color: var(--green-dark); box-shadow: 0 0 0 1px var(--green-dark); }
+
+.m-bpm-wrap { display: flex; flex-direction: column; align-items: center; margin-bottom: 16px; cursor: ns-resize; }
+.m-bpm-input { font-size: 32px; font-weight: 500; color: #5e3602; letter-spacing: -2px; line-height: 1; text-align: center; border: none; background: transparent; width: 120px; outline: none; font-family: inherit; padding: 0; margin: 0; }
+.m-bpm-lbl { font-size: 13px; color: #5e3602; font-weight: 600; margin-top: 0; text-transform: uppercase; letter-spacing: 1px; }
+.m-ts-row { display: flex; align-items: center; justify-content: center; gap: 16px; margin-bottom: 20px; }
+.m-circle-btn { width: 44px; height: 44px; border-radius: 50%; background: #f1f5f9; border: none; color: #5e3602; font-size: 24px; font-weight: 500; cursor: pointer; transition: 0.2s; display: flex; align-items: center; justify-content: center; line-height: 0; }
+.m-ts-disp { font-size: 18px; font-weight: 600; color: #0f172a; width: 40px; text-align: center; }
+.m-bottom-btns { display: flex; gap: 12px; width: 100%; }
+.m-pill-btn { flex: 1; background: #f1f5f9; border: none; border-radius: 16px; padding: 14px 0; font-size: 15px; font-weight: 600; color: #475569; cursor: pointer; font-family: inherit; transition: 0.2s; }
+
+.live-viz-wrap { flex-shrink: 0; display: flex; align-items: center; justify-content: center; padding: 12px 20px; opacity: 0; transition: opacity 0.3s; }
+.live-viz-wrap.active { opacity: 1; }
+.viz-beats { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.viz-beat { width: 40px; height: 40px; border-radius: 12px; background: #e2e8f0; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700; color: #94a3b8; transition: 0.1s; }
+.viz-beat.accent { background: #cbd5e1; font-size: 18px; color: #475569; }
+.viz-beat.silent { opacity: 0.5; }
+.viz-beat.playing { background: var(--blue-main); color: #fff; transform: scale(1.15); box-shadow: 0 4px 12px rgba(93,131,185,0.4); }
+.viz-beat.playing.accent { background: var(--gold-main); box-shadow: 0 4px 12px rgba(212,175,55,0.4); }
+
+.app-footer {
+  flex-shrink: 0;
+  flex-direction: column;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  padding: 10px 10px 10px 10px;
+}
+
+.footer-text{
+  justify-content: center;
+  font-size: 10px;
+  color: #b0b8c1;
+  font-weight: 800;
+  line-height: 2;
+}
+
+.modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15,23,42,0.6); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; z-index: 200; }
+.modal-content { background: #fff; border-radius: 24px; padding: 32px; width: 90%; max-width: 500px; box-shadow: 0 20px 40px rgba(0,0,0,0.2); max-height: 90vh; overflow-y: auto; position: relative; }
+.modal-close { position: absolute; top: 20px; right: 20px; font-size: 24px; color: #94a3b8; cursor: pointer; line-height: 1; }
+.modal-title { font-family: 'Playfair Display', serif; font-size: 22px; color: #0f172a; margin-bottom: 24px; font-weight: 600; }
+
+.picker-list { display: flex; flex-direction: column; gap: 8px; }
+.picker-item { padding: 16px; background: #f8fafc; border-radius: 16px; font-size: 16px; font-weight: 600; color: #334155; border: 1px solid #f1f5f9; cursor: pointer; text-align: center; }
+.picker-item:active { background: #e2e8f0; }
+
+.builder-grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 8px; margin-bottom: 20px; }
+.builder-box { aspect-ratio: 1; border-radius: 8px; background: #e2e8f0; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 700; color: #64748b; cursor: pointer; user-select: none; }
+.builder-box[data-val="1"] { background: #fff; border: 2px solid var(--blue-main); color: var(--blue-main); }
+.builder-box[data-val="2"] { background: var(--blue-main); border: 2px solid var(--blue-main); color: #fff; }
+.txt-input { width: 100%; padding: 14px; border-radius: 12px; border: 2px solid #e2e8f0; font-size: 16px; font-weight: 600; outline: none; font-family: inherit; margin-bottom: 16px; }
+.txt-input:focus { border-color: var(--blue-main); }
+.btn-primary { width: 100%; padding: 16px; border-radius: 16px; background: var(--blue-main); color: #fff; font-size: 16px; font-weight: 700; border: none; cursor: pointer; }
+
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div style="justify-content: space-evenly; align-items: center; display: flex; flex-direction: row;">
+  	<img class="logo" src="logo.png" alt="Logo" onerror="this.style.display='none'">
+  	<p class="academy-name" >Kalaa Srushti Academy</p>
+  </div>
+  <div class="app-title">TuneMate</div>
+</header>
+
+<div class="main-content">
+  <div class="p1-cards">
+    <div class="p1-card">
+      <div class="card-title"><div class="card-icon" style="color:var(--green-main);">〰️</div> Sruthi Box</div>
+
+      <button class="s-pitch-btn" onclick="openPitchPicker()">
+        <span class="s-pitch-num" id="s-pitch-disp">C#</span>
+        <span class="s-pitch-lbl">Pitch</span>
+      </button>
+      <div class="s-vol-row">
+        <span>🔈&#xFE0E;</span>
+        <input type="range" class="vol-slider" id="s-vol-slider" min="0" max="1" step="0.01" value="0.5" oninput="setSVol(this.value)">
+        <span>🔊&#xFE0E;</span>
+      </div>
+      <button class="play-btn-huge play-green" id="s-play-btn" onclick="toggleShruti()">▶</button>
+      <div style="width:100%; margin-top:auto;">
+        <div class="s-pitch-lbl" style="margin-bottom:8px;">Quick Sruthi</div>
+        <div class="s-favs">
+          <button class="s-fav-btn" id="swara-sa" onclick="toggleSwara('SA')">SA</button>
+          <button class="s-fav-btn" id="swara-pa" onclick="toggleSwara('PA')">PA</button>
+          <button class="s-fav-btn" id="swara-ma" onclick="toggleSwara('MA')">MA</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="p1-card">
+      <div class="card-title"><span class="card-icon" style="color:var(--blue-main);">◮</span> Metronome</div>
+      <div class="m-bpm-wrap" id="m-drag-area">
+        <input type="number" class="m-bpm-input" id="m-bpm-input" value="80" onchange="setBpm(this.value)">
+        <span class="m-bpm-lbl">BPM</span>
+      </div>
+      <div class="m-ts-row">
+        <button class="m-circle-btn" onclick="adjBpm(-1)">−</button>
+        <div class="m-ts-disp" id="m-ts-disp">&nbsp;</div>
+        <button class="m-circle-btn" onclick="adjBpm(1)">+</button>
+      </div>
+      <button class="play-btn-huge play-blue" id="m-play-btn" onclick="toggleMetro()">▶</button>
+      <div class="m-bottom-btns" style="margin-top:auto;">
+        <button class="m-pill-btn" onclick="openTalaPicker()"><span id="m-tala-lbl">Adi Talam</span> ▾</button>
+        <button class="m-pill-btn" onclick="openSoundPicker()"><span id="m-snd-lbl">Wood Block</span> ▾</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="live-viz-wrap" id="live-viz">
+  <div class="viz-beats" id="viz-beats-container"></div>
+</div>
+
+<footer class="app-footer">
+  <p class="footer-text" >Copyright Kalaa Srushti Academy &copy; 2025,2026</p>
+  <p class="footer-text" >Developed and maintained By Ramadass</p>
+</footer>
+
+<div class="modal-overlay" id="modal-pitch">
+  <div class="modal-content">
+    <div class="modal-close" onclick="closeModal('modal-pitch')">×</div>
+    <div class="modal-title">Select Sruthi</div>
+    <div class="picker-list" id="pitch-list"></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-tala">
+  <div class="modal-content">
+    <div class="modal-close" onclick="closeModal('modal-tala')">×</div>
+    <div class="modal-title">Select Tala</div>
+    <div class="picker-list" id="tala-list"></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-custom-tala">
+  <div class="modal-content">
+    <div class="modal-close" onclick="closeModal('modal-custom-tala')">×</div>
+    <div class="modal-title">Custom Tala</div>
+    <div style="font-size:13px; color:#64748b; font-weight:600; margin-bottom:16px;">Tap to toggle: 0 (Silent), 1 (Normal), 2 (Accent)</div>
+    <div class="builder-grid" id="ct-grid"></div>
+    <input type="text" id="ct-input" class="txt-input" placeholder="e.g. 1,0,2,1">
+    <input type="text" id="ct-name" class="txt-input" placeholder="Tala Name" style="margin-top:-8px;">
+    <button class="btn-primary" onclick="saveCustomTala()">Save Tala</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-sound">
+  <div class="modal-content">
+    <div class="modal-close" onclick="closeModal('modal-sound')">×</div>
+    <div class="modal-title">Metronome Sound</div>
+    <div class="picker-list">
+      <div class="picker-item" onclick="pickSound('Click')">Click</div>
+      <div class="picker-item" onclick="pickSound('Wood Block')">Wood Block</div>
+      <div class="picker-item" onclick="pickSound('Bell')">Bell</div>
+      <div class="picker-item" onclick="pickSound('Clap')">Clap</div>
+    </div>
+  </div>
+</div>
+
+<script>
+const ALL_PITCHES = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+const ROOT_FREQS = { 'C':261.63,'C#':277.18,'D':293.66,'D#':311.13,'E':329.63,'F':349.23,'F#':369.99,'G':392.00,'G#':415.30,'A':440.00,'A#':466.16,'B':493.88 };
+
+const DEFAULT_TALAS = {
+  'Adi Talam': [1,1,1,1,2,1,2,1],
+  'Rupaka Talam': [1,0,1,0,2,0],
+  'Misra Chapu': [2,2,0,1,0,1,0],
+  'Khanda Chapu': [1,0,2,2,0]
+};
+
+const ls = {
+  get: (k,d) => { try{ return JSON.parse(localStorage.getItem(k))||d; }catch{ return d; } },
+  set: (k,v) => localStorage.setItem(k, JSON.stringify(v))
+};
+const $ = id => document.getElementById(id);
+
+let appCtx;
+function getCtx() {
+  if(!appCtx) appCtx = new (window.AudioContext||window.webkitAudioContext)();
+  if(appCtx.state==='suspended') appCtx.resume();
+  return appCtx;
+}
+
+function init() {
+  let bWrap = $('m-drag-area'), startY, startV;
+  bWrap.addEventListener('touchstart', e => { startY=e.touches[0].clientY; startV=mBpm; }, {passive:true});
+  bWrap.addEventListener('touchmove', e => { let dy=startY-e.touches[0].clientY; setBpm(startV+Math.floor(dy/2)); }, {passive:false});
+  bWrap.addEventListener('mousedown', e => {
+    startY=e.clientY; startV=mBpm;
+    let move = ev => { let dy=startY-ev.clientY; setBpm(startV+Math.floor(dy/2)); };
+    let up = () => { document.removeEventListener('mousemove',move); document.removeEventListener('mouseup',up); };
+    document.addEventListener('mousemove',move); document.addEventListener('mouseup',up);
+  });
+}
+window.onload = init;
+
+function showModal(id) { $(id).style.display='flex'; }
+function closeModal(id) { $(id).style.display='none'; }
+
+let sRunning=false, sRoot='C#', sOct=4, sVol=0.5, sNodes=[];
+
+function setSVol(v) {
+  sVol=parseFloat(v);
+  sNodes.forEach(n=>n.mg.gain.setTargetAtTime(sVol,getCtx().currentTime,0.1));
+  ['SA','PA','MA'].forEach(sw => {
+    swaraNodes[sw].forEach(n=>n.mg.gain.setTargetAtTime(sVol*0.5,getCtx().currentTime,0.1));
+  });
+}
+
+function setPitch(p,o) {
+  sRoot=p; sOct=o;
+  $('s-pitch-disp').innerHTML=`${p}`;
+  closeModal('modal-pitch');
+  if(sRunning){ stopShruti(); startShruti(); }
+}
+
+function openPitchPicker() {
+  let h='';
+  ALL_PITCHES.forEach(p=>{ h+=`<div class="picker-item" onclick="setPitch('${p}',4)">${p}</div>`; });
+  $('pitch-list').innerHTML=h;
+  showModal('modal-pitch');
+}
+
+let activeSwaras = { SA: false, PA: false, MA: false };
+let swaraNodes = { SA: [], PA: [], MA: [] };
+
+function toggleSwara(sw) {
+  activeSwaras[sw] = !activeSwaras[sw];
+  let btn = $(`swara-${sw.toLowerCase()}`);
+  if(activeSwaras[sw]) {
+    btn.classList.add('active');
+    if(sRunning) playSwara(sw);
+  } else {
+    btn.classList.remove('active');
+    if(sRunning) stopSwara(sw);
+  }
+}
+
+function toggleShruti() {
+  getCtx().resume();
+  sRunning=!sRunning;
+  let btn=$('s-play-btn');
+  if(sRunning){ btn.innerHTML='⏸'; btn.style.background='#475569'; btn.style.boxShadow='none'; startShruti(); }
+  else { btn.innerHTML='▶'; btn.style.background='var(--green-main)'; btn.style.boxShadow='0 8px 24px rgba(125,211,179,0.4)'; stopShruti(); }
+}
+
+function startShruti() {
+  let ctx=getCtx();
+  let f=ROOT_FREQS[sRoot]; if(sOct===5) f*=2; if(sOct===3) f/=2;
+  [f, f/2].forEach(freq=>{
+    let mg=ctx.createGain(); mg.gain.value=0; mg.gain.setTargetAtTime(sVol,ctx.currentTime,0.3); mg.connect(ctx.destination);
+
+    let o1=ctx.createOscillator(); o1.type='triangle'; o1.frequency.value=freq;
+    let o2=ctx.createOscillator(); o2.type='triangle'; o2.frequency.value=freq+0.2;
+
+    let flt=ctx.createBiquadFilter(); flt.type='lowpass'; flt.frequency.value=freq*1.8;
+
+    o1.connect(flt); o2.connect(flt); flt.connect(mg);
+    o1.start(); o2.start();
+    sNodes.push({mg,oscs:[o1,o2]});
+  });
+  if(activeSwaras.SA) playSwara('SA');
+  if(activeSwaras.PA) playSwara('PA');
+  if(activeSwaras.MA) playSwara('MA');
+}
+
+function stopShruti() {
+  let ctx=getCtx();
+  sNodes.forEach(n=>{
+    n.mg.gain.setTargetAtTime(0,ctx.currentTime,0.3);
+    setTimeout(()=>{ n.oscs.forEach(o=>o.stop()); n.mg.disconnect(); },400);
+  });
+  sNodes=[];
+  stopSwara('SA');
+  stopSwara('PA');
+  stopSwara('MA');
+}
+
+function playSwara(sw) {
+  let ctx=getCtx();
+  let baseFreq = ROOT_FREQS[sRoot]; if(sOct===5) baseFreq*=2; if(sOct===3) baseFreq/=2;
+  let freq = baseFreq;
+  if(sw==='SA') freq = baseFreq * 2;
+  if(sw==='PA') freq = baseFreq * 1.4983;
+  if(sw==='MA') freq = baseFreq * 1.3333;
+
+  let mg=ctx.createGain(); mg.gain.value=0; mg.gain.setTargetAtTime(sVol*0.5,ctx.currentTime,0.3); mg.connect(ctx.destination);
+
+  let o1=ctx.createOscillator(); o1.type='sine'; o1.frequency.value=freq;
+  let o2=ctx.createOscillator(); o2.type='sine'; o2.frequency.value=freq+0.1;
+
+  let flt=ctx.createBiquadFilter(); flt.type='lowpass'; flt.frequency.value=freq*1.2;
+
+  o1.connect(flt); o2.connect(flt); flt.connect(mg);
+  o1.start(); o2.start();
+  swaraNodes[sw].push({mg,oscs:[o1,o2]});
+}
+
+function stopSwara(sw) {
+  let ctx=getCtx();
+  swaraNodes[sw].forEach(n=>{
+    n.mg.gain.setTargetAtTime(0,ctx.currentTime,0.3);
+    setTimeout(()=>{ n.oscs.forEach(o=>o.stop()); n.mg.disconnect(); },400);
+  });
+  swaraNodes[sw]=[];
+}
+
+let mRunning=false, mBpm=80, mSound='Wood Block', mTalaName='Adi Talam';
+let mTalaArr=DEFAULT_TALAS['Adi Talam'];
+let mNextTime=0, mBeat=0;
+
+function setBpm(v) { mBpm=Math.max(20,Math.min(300,parseInt(v)||80)); $('m-bpm-input').value=mBpm; }
+function adjBpm(d) { setBpm(mBpm+d); }
+
+function getAllTalas() { return {...DEFAULT_TALAS,...ls.get('tm_custom_talas',{})}; }
+
+function openTalaPicker() {
+  let talas=getAllTalas(), h='';
+  for(let t in talas) h+=`<div class="picker-item" onclick="pickTala('${t}')">${t}</div>`;
+  h+=`<div class="picker-item" style="color:var(--blue-main);border-color:var(--blue-main);" onclick="openCustomTala()">+ Custom Tala</div>`;
+  $('tala-list').innerHTML=h;
+  showModal('modal-tala');
+}
+
+function pickTala(t) {
+  mTalaName=t; mTalaArr=getAllTalas()[t];
+  $('m-tala-lbl').innerText=t;
+  $('m-ts-disp').innerText=`${mTalaArr.length}/4`;
+  mBeat=0; buildLiveViz();
+  closeModal('modal-tala');
+}
+
+function openSoundPicker() { showModal('modal-sound'); }
+function pickSound(s) { mSound=s; $('m-snd-lbl').innerText=s; closeModal('modal-sound'); }
+
+function toggleMetro() {
+  getCtx().resume();
+  mRunning=!mRunning;
+  let btn=$('m-play-btn'), viz=$('live-viz');
+  if(mRunning){
+    btn.innerHTML='⏸'; btn.style.background='#475569'; btn.style.boxShadow='none';
+    viz.classList.add('active');
+    mNextTime=getCtx().currentTime+0.1; mBeat=0; buildLiveViz(); metroTick();
+  } else {
+    btn.innerHTML='▶'; btn.style.background='var(--blue-main)'; btn.style.boxShadow='0 8px 24px rgba(93,131,185,0.4)';
+    viz.classList.remove('active');
+  }
+}
+
+function metroTick() {
+  let ctx=getCtx();
+  while(mNextTime<ctx.currentTime+0.1){
+    let type=mTalaArr[mBeat];
+    if(type!==0) playClick(mNextTime,type===2);
+    let bIdx=mBeat;
+    setTimeout(()=>{
+      document.querySelectorAll('.viz-beat').forEach(b=>b.classList.remove('playing'));
+      let el=document.querySelector(`#viz-beats-container .viz-beat:nth-child(${bIdx+1})`);
+      if(el) el.classList.add('playing');
+    },(mNextTime-ctx.currentTime)*1000);
+    mNextTime+=60.0/mBpm;
+    mBeat=(mBeat+1)%mTalaArr.length;
+  }
+  if(mRunning) setTimeout(metroTick,25);
+}
+
+function playClick(t,acc) {
+  let ctx=getCtx();
+  let g=ctx.createGain(); g.connect(ctx.destination);
+  g.gain.setValueAtTime(acc?1.0:0.5,t);
+
+  if(mSound==='Click'||mSound==='Wood Block'){
+    g.gain.exponentialRampToValueAtTime(0.001,t+0.04);
+    let o=ctx.createOscillator(); o.type='sine'; o.frequency.value=acc?750:480;
+    o.connect(g); o.start(t); o.stop(t+0.04);
+  } else if(mSound==='Bell'){
+    g.gain.exponentialRampToValueAtTime(0.001,t+0.4);
+
+    let baseFreq = ROOT_FREQS[sRoot];
+    if(sOct===5) baseFreq*=2;
+    if(sOct===3) baseFreq/=2;
+
+    let saFreq = baseFreq * 2;
+
+    let o=ctx.createOscillator(); o.type='sine';
+    o.frequency.value = acc ? saFreq * 2 : saFreq;
+
+    o.connect(g); o.start(t); o.stop(t+0.4);
+  } else {
+    g.gain.exponentialRampToValueAtTime(0.001,t+0.04);
+    let bs=ctx.sampleRate*0.04, bf=ctx.createBuffer(1,bs,ctx.sampleRate), dt=bf.getChannelData(0);
+    for(let i=0;i<bs;i++) dt[i]=Math.random()*2-1;
+    let ns=ctx.createBufferSource(); ns.buffer=bf;
+    let fl=ctx.createBiquadFilter(); fl.type='bandpass'; fl.frequency.value=1000;
+    ns.connect(fl); fl.connect(g); ns.start(t);
+  }
+}
+
+function buildLiveViz() {
+  $('viz-beats-container').innerHTML=mTalaArr.map((v,i)=>{
+    let cls='viz-beat';
+    if(v===0) cls+=' silent';
+    if(v===2) cls+=' accent';
+    return `<div class="${cls}">${i+1}</div>`;
+  }).join('');
+}
+
+let ctArr=[];
+function openCustomTala() {
+  closeModal('modal-tala');
+  ctArr=[1,1,1,1];
+  renderCTGrid(); updateCTInput();
+  $('ct-name').value='';
+  showModal('modal-custom-tala');
+}
+function renderCTGrid() {
+  $('ct-grid').innerHTML=Array.from({length:16},(_,i)=>{
+    let v=ctArr[i]!==undefined?ctArr[i]:-1;
+    if(v!==-1) return `<div class="builder-box" data-val="${v}" onclick="cycCT(${i})">${v}</div>`;
+    return `<div class="builder-box" style="opacity:0.3" onclick="ctArr[${i}]=1;renderCTGrid();updateCTInput();">+</div>`;
+  }).join('');
+}
+function cycCT(i) { ctArr[i]=(ctArr[i]+1)%3; renderCTGrid(); updateCTInput(); }
+function updateCTInput() { $('ct-input').value=ctArr.join(','); }
+$('ct-input').addEventListener('input',e=>{
+  let raw=e.target.value.split(',');
+  ctArr=raw.map(x=>parseInt(x.trim())).filter(x=>!isNaN(x)&&x>=0&&x<=2);
+  renderCTGrid();
+});
+function saveCustomTala() {
+  let nm=$('ct-name').value.trim()||'My Tala';
+  let c=ls.get('tm_custom_talas',{}); c[nm]=ctArr.length?ctArr:[1,1,1,1];
+  ls.set('tm_custom_talas',c);
+  pickTala(nm);
+  closeModal('modal-custom-tala');
+}
+</script>
+</body>
+</html>
